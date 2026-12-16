@@ -43,15 +43,27 @@ class ScraperTools():
         self.login = WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(
             (By.CLASS_NAME, "mdl-button--raised")))
 
+
+
         login_button = self.driver.find_element(
             By.CLASS_NAME, "mdl-button--raised")
 
+
+
         login_button.click()
+
 
         username_input = self.driver.find_element(
             By.CLASS_NAME, "input")
 
         username_input.send_keys(username + Keys.ENTER)
+
+        WebDriverWait(self.driver, 10).until(
+            EC.presence_of_element_located(
+            (By.NAME, "password")
+            )
+        )
+
 
         password_input = self.driver.find_element(
             By.NAME, "password")
@@ -227,7 +239,9 @@ class ScraperTools():
         field_data = {}
 
         for field, field_info in section["fields"].items():
-
+            form_count_field = f"{form_name}_count"
+            if field == form_count_field: 
+                continue
             field_xpath = field_info["xpath"]
             field_data_type = field_info["data type"]
             field_fallback_xpath = field_info.get("fallback_xpath")
@@ -245,13 +259,25 @@ class ScraperTools():
         if form_name == "main":
             form_instance_count = 1
         else:
-            form_count_field = f"{form_name}_count"
-            form_count_info = section["fields"][form_count_field]
+            try: # If in a subform
+                form_count_info = section["fields"][form_count_field]
+            except KeyError: # If in a parent form
+                form_count_info = None
 
-            form_instance_count = self.get_field_data(
-                pole_id, form_count_field, form_count_info["xpath"], form_count_info["data type"], form_name)
+            print(form_count_info)
+
+            if form_count_info:
+                form_instance_count = self.get_field_data(
+                    pole_id, form_count_field, form_count_info["xpath"], form_count_info["data type"]
+                )
+                form_instance_count = int(form_instance_count) if form_instance_count else 0
+            else:
+                form_instance_count = 0
+
             
             form_instance_count = int(form_instance_count) if form_instance_count else 0
+
+        print(f"{pole_id}: form_name={form_name} form_instance_count={form_instance_count}")
 
         for i in range(form_instance_count):
             instance_key = f"{form_name}{i + 1}"
@@ -266,12 +292,15 @@ class ScraperTools():
 
             for subform, subform_contents in section.get("subforms", {}).items():
                 working_dict[instance_key].setdefault(subform, {})
+                
                 self.process_data(pole_id, subform, subform_contents, working_dict[instance_key][subform])
 
     
     def get_pole_data(self, pole_id):
 
         results = []
+
+        working_dict = {}
 
         try:
             WebDriverWait(self.driver, 10).until(
@@ -282,9 +311,10 @@ class ScraperTools():
             print(f"Found pole: {pole_id}")
         except TimeoutException:
             print(f"Timeout waiting for pole: {pole_id}")
-            return
+            self.missing_fields.setdefault(pole_id, [])
+            return self.missing_fields[pole_id], working_dict
 
-        working_dict = {}
+
         for form_name, section in xpath_map.items():
             self.process_data(pole_id, form_name, section, working_dict)
 
@@ -336,7 +366,7 @@ class ScraperTools():
     #---------------------------------------------------------------------------------------------------------------
     def create_reel_id_map(self, reel_id_file):
 
-        with open(reel_id_file) as file:
+        with open(reel_id_file, newline="", encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
             for row in reader:
                 self.reel_id_map.setdefault(
@@ -345,15 +375,19 @@ class ScraperTools():
     def insert_reel_id(self):
 
         for reel_id, poles in self.reel_id_map.items():
-            WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(
-                (By.XPATH, xpath_map["main"]["fields"]["reel_id"]["xpath"])))
-            
+
 
             pole_id_list = self.get_pole_id_list()
             not_found = []
 
             for pole in poles:
                 if pole in pole_id_list:
+                    WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(
+                        (By.XPATH, xpath_map["main"]["fields"]["reel_id"]["xpath"])))
+
+                    WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(
+                        (By.CLASS_NAME, "c-CollectionCard__link")))
+
                     self.get_next_pole(pole)
 
                     reel_id_page_element = self.driver.find_element(

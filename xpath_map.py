@@ -69,7 +69,7 @@ xpath_map = {
                                     "//textarea",
                         "data type": "value",
                     },
-                    "anchor_count": {
+                    "anchor_text_count": {
                         "xpath": "//div[@title='Anchor']"
                                     "/following-sibling::div[contains(@class,'c-CollectionField__Value')]"
                                     "//div[contains(@class,'is-dirty')]"
@@ -127,16 +127,26 @@ xpath_map = {
                                     "/following-sibling::div[contains(@class, 'c-CollectionField__Value')]"
                                     "//textarea",
                         "data type": "value",
-                    }
+                    },
+                    "equipment_count": {
+                        "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Equipment']"
+                                "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
+                        "data type": "text"
+                    },
+                    "anchor_count": {
+                        "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Anchor']"
+                                    "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
+                        "data type": "text"
+                    },
+                    "span_count": {
+                        "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Span']"
+                                "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
+                        "data type": "text",
+                    },
             },
         },
         "equipment": {
             "fields": {
-                "equipment_count": {
-                    "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Equipment']"
-                            "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
-                    "data type": "text"
-                    },
                 "equipment_type": {
                     "xpath": "//div[contains(@id,'ipf_equipmentType')]"
                                 "//span[contains(@class,'c-MultiListInput__label')]",
@@ -164,11 +174,6 @@ xpath_map = {
         },
         "anchor": {
             "fields": {
-                "anchor_count": {
-                    "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Anchor']"
-                                "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
-                    "data type": "text"
-                },
                 "anchor_lead_length_ft": {
                     "xpath": "//div[contains(@id,'ipf_anchorLeadLength')]"
                                 "//div[contains(@class,'c-VectorInput__leftInput')]"
@@ -188,18 +193,18 @@ xpath_map = {
                                 "//div[contains(@class,'c-Input--bearing') and contains(@class,'is-dirty')]"
                                 "//input",
                     "data type": "value"
-                }
+                },
+                "guys_count": {
+                "xpath": "//div[@title='Guys']"
+                        "/following-sibling::div[contains(@class,'c-CollectionField__Value')]"
+                        "//div[contains(@class,'is-dirty')]"
+                        "//textarea",
+                "data type": "value",
+                },
             },
             "subforms": {
                 "guys": {
                     "fields": {
-                        "guys_count": {
-                            "xpath": "//div[@title='Guys']"
-                                    "/following-sibling::div[contains(@class,'c-CollectionField__Value')]"
-                                    "//div[contains(@class,'is-dirty')]"
-                                    "//textarea",
-                            "data type": "value",
-                            },
                             "guy_size": {
                                 "xpath": "//div[contains(@id,'ipf_anchorGuySize')]"
                                         "//span[contains(@class,'c-MultiListInput__label')]",
@@ -223,11 +228,6 @@ xpath_map = {
         },
         "span": {
             "fields": {
-                "span_count": {
-                    "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Span']"
-                            "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
-                    "data type": "text",
-                },
                 "span_length_ft": {
                     "xpath": "//div[contains(@id,'spanLength')]//div[contains(@class,'c-Input--ft')]//input",
                     "fallback_xpath": "//div[contains(@id,'spanLength')]//span",
@@ -244,16 +244,21 @@ xpath_map = {
                     "xpath": "//div[contains(@id,'ipf_spanType')]"
                                 "//span[contains(@class,'c-MultiListInput__label')]",
                     "data type": "text",
-                }
+                },
+                "power_circuit_count": {
+                    "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Power Circuit']"
+                                "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
+                    "data type": "text",
+                },
+                "communication_count": {
+                    "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Communication']"
+                            "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
+                    "data type": "text",
+                },
             },
             "subforms": {
                 "power_circuit": {
                     "fields": {
-                        "power_circuit_count": {
-                            "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Power Circuit']"
-                                        "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
-                            "data type": "text",
-                            },
                             "power_circuit_type": {
                                 "xpath": "//div[contains(@id,'ipf_spanPowerCircuitType')]"
                                             "//span[contains(@class,'c-MultiListInput__label')]",
@@ -333,16 +338,10 @@ xpath_map = {
                 },
                 "communication": {
                     "fields": {
-                        "communication_count": {
-                            "xpath": "//div[contains(@class,'c-SubForm__TitleName') and @title='Communication']"
-                                        "/following-sibling::div[contains(@class,'c-SubForm__TitleCount')]",
-                            "data type": "text",
-                        },
                         "communication_mid_span_height": {
                             "xpath": "//div[contains(@id,'ipf_spanCommunicationMidSpanHeight')]"
                                         "//div[contains(@class,'c-PMLink')]",
                             "data type": "text",
-                        
                         },
                         "communication_size": {
                             "xpath": "//div[contains(@id,'ipf_spanCommunicationSize')]"
@@ -390,12 +389,12 @@ xpath_map = {
                             "data type": "text",
                         
                         },
-                        "communication_midspan_ike_photo": {
-                            "xpath": "//div[@title='MidSpan IKE Photo']"
-                                        "/following-sibling::div[contains(@class,'c-CollectionField__Value')]",
-                            "data type": "text",
+                        # "communication_midspan_ike_photo": {
+                        #     "xpath": "//div[@title='MidSpan IKE Photo']"
+                        #                 "/following-sibling::div[contains(@class,'c-CollectionField__Value')]",
+                        #     "data type": "text",
                         
-                        },
+                        # },
                         "communication_joint_use": {
                             "xpath": "//div[@title='Joint Use']"
                                         "/following-sibling::div[contains(@class,'c-CollectionField__Value')]"

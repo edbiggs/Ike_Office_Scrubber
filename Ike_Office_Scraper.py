@@ -10,17 +10,17 @@ debug_mode = False
 debug_xpath = "//div[contains(@id,'spanLength')]//span"
 
 # ──────────────── Config ────────────────
-job_name ="polecat creek - caroline pines"
+job_name ="x3 ike phots missing: Paytes - Lahore"
 
 username = os.getenv("IKE_USERNAME")
 password = os.getenv("IKE_PASSWORD")
 
 data_extraction = False
 
-calculate_final_sag = True
+calculate_final_sag = False
 
 reel_id_insertion = True
-reel_id_file = "Ike_Office_Scrubber/PCC_CAP_ReelIDs.csv"
+reel_id_file = "PTS_LHR_ReelIDs.csv"
 # ────────────────────── Main Script ─────────────────────────
 
 
